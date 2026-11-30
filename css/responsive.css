@@ -1,0 +1,88 @@
+@media (max-width: 1000px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .sidebar { z-index: 18; width: min(300px, calc(100vw - 52px)); transform: translateX(-105%); transition: transform .22s ease; box-shadow: var(--shadow-card); }
+  .sidebar.is-collapsed { width: min(300px, calc(100vw - 52px)); }
+  .sidebar.is-collapsed .brand-logo { display: block; }
+  .sidebar.is-collapsed .nav-text { display: inline; }
+  .sidebar.is-collapsed .nav-chevron { display: block; }
+  .sidebar.is-collapsed .nav-submenu { display: grid; }
+  .sidebar.is-collapsed .sidebar-bottom { font-size: .69rem; }
+  .sidebar-collapse { display: none; }
+  .sidebar.is-open { transform: translateX(0); }
+  .sidebar-backdrop.is-visible { position: fixed; z-index: 17; inset: 0; display: block; background: rgb(0 0 0 / 58%); }
+  .page-area, .app-shell.is-collapsed .page-area { margin-left: 0; }
+  .topbar { min-height: 66px; padding: 10px 16px; }
+  .menu-toggle { display: grid; }
+  .topbar-context { margin-right: auto; }
+  .topbar-context { min-width: 0; flex: 1; }
+  .topbar-context h1 { overflow: hidden; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar-context .eyebrow { font-size: .62rem; }
+  .profile-name { max-width: 105px; overflow: hidden; font-size: .65rem; text-overflow: ellipsis; white-space: nowrap; }
+  .profile-code { font-size: .61rem; }
+  .profile-chip { gap: 6px; }
+  .topbar-actions { gap: 8px; }
+  .main-content { padding: 27px 16px 36px; }
+  .stats-grid { grid-template-columns: 1fr; gap: 10px; }
+  .stat-card { display: flex; align-items: center; gap: 13px; padding: 13px 15px; }
+  .stat-topline { display: contents; }
+  .stat-icon { order: 0; }
+  .stat-value { order: 1; margin: 0; font-size: 1.25rem; }
+  .stat-note { order: 2; margin-left: auto; text-align: right; }
+  .content-grid { grid-template-columns: 1fr; }
+  .page-heading { align-items: flex-start; flex-direction: column; margin-bottom: 22px; }
+  .schedule-panel { padding: 16px; }
+  .schedule-toolbar, .schedule-actions { align-items: stretch; flex-direction: column; }
+  .schedule-actions { flex-direction: row; align-items: end; }
+  .period-field { min-width: 0; flex: 1; }
+  .table-wrap .schedule-table { min-width: 810px; }
+  .plan-summary-heading { align-items: flex-start; flex-direction: column; }
+  .requirement-card { align-items: flex-start; }
+  .welcome-card { padding: 22px; }
+  .quick-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field-full { grid-column: auto; }
+  th, td { padding: 11px 12px; }
+  .table-wrap table:not(.schedule-table) { min-width: 610px; }
+  .main-content { padding: 18px 14px 40px; }
+  .plan-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .plan-donut { grid-column: 1 / -1; }
+  .plan-metric { padding-left: 6px; }
+  .semester-accordion summary { flex-wrap: wrap; }
+  .semester-progress { width: 100%; margin-left: 0; }
+  .grades-toolbar { align-items: stretch; flex-direction: column; }
+  .grades-toolbar .button { align-self: flex-start; }
+  .catalog-filters { grid-template-columns: 1fr; }
+  .requests-toolbar { flex-wrap: wrap; }
+  .requests-toolbar > p { flex-basis: 100%; }
+  .request-filter { flex: 1; }
+  .request-card header { align-items: flex-start; }
+  .student-welcome-meta { line-height: 1.65; }
+  .student-welcome-meta { white-space: normal; }
+  .schedule-panel { overflow: hidden; }
+  .unavailable-state { min-height: calc(100vh - 110px); }
+}
+
+@media (max-width: 420px) {
+  .topbar-context h1 { max-width: 120px; }
+  .profile-name { max-width: 75px; }
+  .activity-date { font-size: .65rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+@media print {
+  .sidebar, .topbar, .page-footer, .skip-link, .schedule-actions, .schedule-legend, .schedule-footnote, .activity-list, .course-dialog, .toast-region { display: none !important; }
+  .page-area { margin: 0; }
+  .main-content { width: 100%; padding: 0; }
+  .schedule-panel, .student-welcome { border: 0; box-shadow: none; }
+  .schedule-table-wrap { overflow: visible; }
+  .table-wrap .schedule-table { min-width: 0; }
+  .schedule-table th, .schedule-table td { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .schedule-course { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

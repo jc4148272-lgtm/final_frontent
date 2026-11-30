@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f1724">
+    <meta name="description" content="Portal académico estudiantil de UniPutumayo">
+    <title>SIGEDIN Académico | UniPutumayo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+    <div class="app-shell" id="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegación principal"></aside>
+      <div class="page-area">
+        <header class="topbar">
+          <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"></button>
+          <div class="topbar-context"><h1 id="view-title">Inicio</h1></div>
+          <div class="topbar-actions">
+            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"></button>
+            <button class="profile-chip" id="profile-toggle" type="button" aria-label="Abrir menú del estudiante" aria-expanded="false" aria-controls="profile-menu">
+              <span class="avatar" id="student-avatar"></span>
+              <span class="profile-copy"><span class="profile-name" id="student-name"></span><span class="profile-code" id="student-code"></span></span>
+              <span id="profile-chevron"></span>
+            </button>
+            <div class="profile-menu" id="profile-menu" hidden></div>
+          </div>
+        </header>
+        <main id="contenido-principal" class="main-content" tabindex="-1"></main>
+      </div>
+    </div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <button class="favorite-float" id="favorite-toggle" type="button" aria-label="Agregar a favoritos" aria-pressed="false"></button>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
