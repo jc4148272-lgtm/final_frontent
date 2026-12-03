@@ -3,18 +3,16 @@
   .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 767px) {
-  .sidebar { z-index: 18; width: min(300px, calc(100vw - 52px)); transform: translateX(-105%); transition: transform .22s ease; box-shadow: var(--shadow-card); }
-  .sidebar.is-collapsed { width: min(300px, calc(100vw - 52px)); }
-  .sidebar.is-collapsed .brand-logo { display: block; }
-  .sidebar.is-collapsed .nav-text { display: inline; }
-  .sidebar.is-collapsed .nav-chevron { display: block; }
-  .sidebar.is-collapsed .nav-submenu { display: grid; }
-  .sidebar.is-collapsed .sidebar-bottom { font-size: .69rem; }
-  .sidebar-collapse { display: none; }
+@media (max-width: 768px) {
+  /* Drawer móvil: ancho, identidad del estudiante y visibilidad del encabezado. */
+  .sidebar { z-index: 18; width: min(300px, calc(100vw - 52px)); transform: translateX(-105%); }
   .sidebar.is-open { transform: translateX(0); }
-  .sidebar-backdrop.is-visible { position: fixed; z-index: 17; inset: 0; display: block; background: rgb(0 0 0 / 58%); }
-  .page-area, .app-shell.is-collapsed .page-area { margin-left: 0; }
+  .page-area, .app-shell.is-menu-open .page-area { margin-left: 0; }
+  .sidebar-profile { display: flex; align-items: center; gap: 12px; padding: 10px 15px 14px; border-bottom: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent); }
+  .sidebar-profile .avatar { width: 34px; height: 34px; flex-basis: 34px; color: var(--color-primary); font-size: .78rem; letter-spacing: -.08em; }
+  .sidebar-profile-copy { display: grid; gap: 3px; min-width: 0; }
+  .sidebar-profile-copy strong { overflow-wrap: anywhere; font-size: .8rem; }
+  .sidebar-profile-copy small { color: var(--color-muted); font-size: .72rem; }
   .topbar { min-height: 66px; padding: 10px 16px; }
   .menu-toggle { display: grid; }
   .topbar-context { margin-right: auto; }
@@ -22,6 +20,7 @@
   .topbar-context h1 { overflow: hidden; font-size: .78rem; text-overflow: ellipsis; white-space: nowrap; }
   .topbar-context .eyebrow { font-size: .62rem; }
   .profile-name { max-width: 105px; overflow: hidden; font-size: .65rem; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar .profile-copy { min-width: 0; }
   .profile-code { font-size: .61rem; }
   .profile-chip { gap: 6px; }
   .topbar-actions { gap: 8px; }
@@ -76,13 +75,37 @@
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
+@page { size: A4 landscape; margin: 9mm; }
+
 @media print {
-  .sidebar, .topbar, .page-footer, .skip-link, .schedule-actions, .schedule-legend, .schedule-footnote, .activity-list, .course-dialog, .toast-region { display: none !important; }
+  body { background: #fff !important; color: #1b2735 !important; font-family: Arial, sans-serif; font-size: 9pt; }
+  .sidebar, .topbar, .page-footer, .skip-link, .breadcrumbs, .student-welcome, .schedule-toolbar, .schedule-legend, .schedule-footnote, .schedule-hovercard, .activity-list, .course-dialog, .toast-region { display: none !important; }
   .page-area { margin: 0; }
-  .main-content { width: 100%; padding: 0; }
-  .schedule-panel, .student-welcome { border: 0; box-shadow: none; }
-  .schedule-table-wrap { overflow: visible; }
-  .table-wrap .schedule-table { min-width: 0; }
-  .schedule-table th, .schedule-table td { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .schedule-course { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .main-content { width: 100%; max-width: none; min-height: 0; padding: 0; }
+  .schedule-panel { width: 100% !important; max-width: none; padding: 0; margin: 0; border: 0; background: #fff; }
+  .schedule-print-header { display: grid; grid-template-columns: 55mm 1fr 32mm; align-items: center; gap: 5mm; padding-bottom: 4mm; margin-bottom: 5mm; border-bottom: 1px solid #c8d2dc; }
+  .schedule-print-logo img { display: block; width: 55mm; height: auto; }
+  .schedule-print-student { text-align: center; }
+  .schedule-print-student h1 { margin: 0 0 1.5mm; color: #17668a; font-size: 15pt; font-weight: 700; }
+  .schedule-print-student > strong { display: block; color: #172033; font-size: 10pt; }
+  .schedule-print-student p { margin: 1mm 0 0; color: #344255; font-size: 8pt; }
+  .schedule-print-system { display: grid; justify-items: center; color: #17668a; line-height: 1.05; }
+  .schedule-print-system strong { font-size: 12pt; letter-spacing: .08em; }
+  .schedule-print-system span { font-size: 8pt; letter-spacing: .14em; }
+  .schedule-table-wrap { width: 100%; overflow: visible; border: 0; }
+  .schedule-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; }
+  .schedule-table th, .schedule-table td { border: 1px solid #b9c4cf !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .schedule-table thead th { height: 8mm; padding: 1.5mm; background: #17668a !important; color: #fff !important; font-size: 8pt; font-weight: 700; text-align: center; }
+  .schedule-table thead th:first-child, .schedule-table tbody th { width: 31mm; }
+  .schedule-table tbody th { height: 18mm; padding: 2mm; background: #e7edf4 !important; color: #172033 !important; font-size: 8pt; font-weight: 600; text-align: center; vertical-align: middle; white-space: normal; }
+  .schedule-table thead .schedule-today-indicator { display: none; }
+  .schedule-cell { height: 18mm; background: #fff !important; }
+  .schedule-cell-empty-muted { background: #f0f3f6 !important; }
+  .schedule-course { display: flex; width: 100%; height: 100%; min-height: 0; flex-direction: column; align-items: flex-start; gap: 1mm; padding: 2mm; border: 0; color: #172033 !important; text-align: left; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .schedule-course strong { color: inherit !important; font-size: 8.5pt; font-weight: 700; line-height: 1.2; text-transform: uppercase; }
+  .schedule-course .schedule-course-compact { display: none !important; }
+  .schedule-course .schedule-print-details { display: block !important; color: inherit; font-size: 7.5pt; font-weight: 400; line-height: 1.2; }
+  .schedule-course[data-color="frontend"], .schedule-course[data-color="proyecto"], .schedule-course[data-color="metodologia"], .schedule-course[data-color="telematica"] { background: #ededed !important; }
+  .schedule-course[data-color="profesional"] { background: #a879ab !important; }
+  .schedule-course[data-color="complementaria"] { background: #d9efb6 !important; }
 }

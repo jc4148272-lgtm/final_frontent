@@ -1,9 +1,11 @@
+/* Cambia aquí la paleta del tema oscuro y las medidas globales. */
 :root {
   color-scheme: dark;
+  font-size: 17px;
   --color-bg: #0f1724;
   --color-surface: #162235;
   --color-surface-raised: #1e2d41;
-  --color-sidebar: #0f3a52;
+  --color-sidebar: #0b354a;
   --color-border: #2b3b50;
   --color-text: #f3f6fb;
   --color-muted: #b6c2d2;
@@ -14,6 +16,9 @@
   --color-success: #75b84a;
   --color-danger: #ff8a8a;
   --color-heading: #6ea8ff;
+  --color-topbar: #171a20;
+  --color-topbar-text: #f3f6fb;
+  --color-topbar-muted: #a7b2c2;
   --shadow-card: 0 14px 36px rgb(0 0 0 / 16%);
   --radius-sm: 3px;
   --radius-md: 3px;
@@ -26,26 +31,30 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-10: 40px;
-  --sidebar-width: 260px;
+  --sidebar-width: 280px;
   --sidebar-collapsed-width: 76px;
 }
 
+/* Paleta que se aplica al activar el tema claro. */
 :root[data-theme="light"] {
   color-scheme: light;
   --color-bg: #f3f6fa;
   --color-surface: #ffffff;
   --color-surface-raised: #e8eef5;
-  --color-sidebar: #0f3a52;
+  --color-sidebar: #1c6b8c;
   --color-border: #cbd5e1;
   --color-text: #172033;
   --color-muted: #526074;
-  --color-primary: #175ea8;
-  --color-primary-strong: #15508f;
+  --color-primary: #2478ad;
+  --color-primary-strong: #17658f;
   --color-primary-contrast: #ffffff;
   --color-accent: #8a5700;
   --color-success: #39742b;
   --color-danger: #a42626;
-  --color-heading: #155da8;
+  --color-heading: #176b9b;
+  --color-topbar: #ffffff;
+  --color-topbar-text: #176b9b;
+  --color-topbar-muted: #526074;
   --shadow-card: 0 14px 36px rgb(26 56 41 / 8%);
   --sidebar-collapsed-width: 76px;
 }

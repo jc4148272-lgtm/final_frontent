@@ -42,7 +42,7 @@ export function render(contenedor) {
     <div class="requests-toolbar">
       <p>Todo lo que puedes pedir y el estado de lo que ya pediste, en un solo lugar.</p>
       <label class="field request-filter"><span>Tipo</span><select id="request-filter"><option value="">Todas (${solicitudes.length})</option>${opciones}</select></label>
-      <button class="button" type="button" id="new-request">${icono("plus", "button-icon")} Nueva solicitud</button>
+      <button class="btn btn-primary" type="button" id="new-request">${icono("plus", "button-icon")} Nueva solicitud</button>
     </div>
     <section class="requests-list" id="requests-list" aria-label="Mis solicitudes"></section>
     <dialog class="course-dialog request-dialog" id="request-dialog" aria-labelledby="request-dialog-title">
@@ -51,8 +51,8 @@ export function render(contenedor) {
       </div>
       <form id="request-form"><div class="form-grid">
         <div class="field field-full"><label for="request-type">Tipo de solicitud</label><select id="request-type" name="tipo" required><option value="">Selecciona el trámite</option>${opciones}</select></div>
-        <div class="field field-full"><label for="request-detail">Detalle</label><textarea id="request-detail" name="detalle" maxlength="500" required placeholder="Cuéntanos qué necesitas"></textarea></div>
-      </div><div class="form-actions"><button class="button button-secondary" type="button" id="cancel-request">Cancelar</button><button class="button" type="submit">Radicar solicitud</button></div></form>
+        <div class="field field-full"><label for="request-detail">Detalle</label><textarea id="request-detail" name="detalle" minlength="5" maxlength="500" required placeholder="Cuéntanos qué necesitas"></textarea></div>
+      </div><div class="form-actions"><button class="btn btn-outline" type="button" id="cancel-request">Cancelar</button><button class="btn btn-primary" type="submit">Radicar solicitud</button></div></form>
     </dialog>`;
 
   const dialogo = contenedor.querySelector("#request-dialog");

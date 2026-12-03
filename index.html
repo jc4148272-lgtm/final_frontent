@@ -8,7 +8,7 @@
     <title>SIGEDIN Académico | UniPutumayo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
@@ -37,8 +37,52 @@
         <main id="contenido-principal" class="main-content" tabindex="-1"></main>
       </div>
     </div>
-    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
-    <button class="favorite-float" id="favorite-toggle" type="button" aria-label="Agregar a favoritos" aria-pressed="false"></button>
+    <button class="feedback-float" id="feedback-toggle" type="button" aria-label="Calificar experiencia" title="Calificar experiencia"></button>
+    <dialog class="course-dialog favorites-dialog" id="favorites-dialog" aria-labelledby="favorites-title">
+      <div class="dialog-heading">
+        <div><span class="eyebrow">Acceso rápido</span><h2 id="favorites-title">Materias favoritas</h2></div>
+        <button class="icon-button" id="close-favorites" type="button" aria-label="Cerrar favoritas"></button>
+      </div>
+      <div id="favorites-list"></div>
+    </dialog>
+    <dialog class="course-dialog profile-info-dialog" id="profile-info-dialog" aria-labelledby="profile-action-title">
+      <div class="dialog-heading">
+        <div><h2 id="profile-action-title"></h2></div>
+        <button class="icon-button" id="close-profile-info" type="button" aria-label="Cerrar información"></button>
+      </div>
+      <p id="profile-action-description"></p>
+      <dl class="profile-info-details" id="profile-action-details"></dl>
+      <button class="btn btn-outline" id="open-favorites-from-profile" type="button">Materias favoritas</button>
+    </dialog>
+    <dialog class="course-dialog feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title">
+      <div class="dialog-heading">
+        <div><h2 id="feedback-title">¿Cómo te va con SIGEDIN?</h2></div>
+        <button class="icon-button" id="close-feedback" type="button" aria-label="Cerrar encuesta"></button>
+      </div>
+      <p class="feedback-description">Cuéntanos cómo ha sido tu experiencia. Esta demostración no envía respuestas al sistema.</p>
+      <form id="feedback-form">
+        <fieldset class="feedback-rating">
+          <legend class="sr-only">Califica tu experiencia de una a cinco estrellas</legend>
+          <label><input type="radio" name="feedback-rating" value="1" aria-label="1 estrella"><span></span></label>
+          <label><input type="radio" name="feedback-rating" value="2" aria-label="2 estrellas"><span></span></label>
+          <label><input type="radio" name="feedback-rating" value="3" aria-label="3 estrellas"><span></span></label>
+          <label><input type="radio" name="feedback-rating" value="4" aria-label="4 estrellas"><span></span></label>
+          <label><input type="radio" name="feedback-rating" value="5" aria-label="5 estrellas"><span></span></label>
+        </fieldset>
+        <p id="feedback-rating-label" class="feedback-rating-label" aria-live="polite">Selecciona una calificación</p>
+        <label class="field feedback-comment" for="feedback-comment">
+          <span>Cuéntanos más (opcional)</span>
+          <textarea id="feedback-comment" maxlength="500"></textarea>
+        </label>
+        <div class="feedback-footer">
+          <span id="feedback-count">0 / 500</span>
+          <div>
+            <button class="btn btn-outline" id="cancel-feedback" type="button">Ahora no</button>
+            <button class="btn btn-primary" id="send-feedback" type="submit" disabled>Enviar</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
   </body>
 </html>

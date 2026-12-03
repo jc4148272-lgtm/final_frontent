@@ -11,8 +11,8 @@ export const estadoHorasSociales = {
       supervisor: "JHON ALEXANDER GOMEZ RUIZ",
       correo: "jagomez@itp.edu.co",
       horas: 60,
-      estado: "Pendiente",
-      detalle: "Propuesta aprobada"
+      estado: "Pendiente de inicio",
+      detalle: "Propuesta aprobada; aún no se registran horas ejecutadas."
     }
   ]
 };

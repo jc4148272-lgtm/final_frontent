@@ -14,8 +14,8 @@ const vistas = {
 
 const titulosVista = {
   "/inicio": "Inicio",
-  "/matricula": "Requisitos",
-  "/reg-unidades-horario": "Reg. de Unidades y Horario",
+  "/matricula": "Requisitos de matrícula",
+  "/reg-unidades-horario": "Registro de unidades y horario",
   "/plan": "Plan de estudios",
   "/notas": "Notas y boletín",
   "/cursos-grado": "Cursos requisito para grado",
@@ -23,7 +23,21 @@ const titulosVista = {
   "/propuesta-grado": "Propuestas de grado",
   "/horas-sociales": "Horas sociales",
   "/servicios/solicitudes": "Solicitudes",
-  "/servicios/paz-y-salvo": "Paz y salvo"
+  "/servicios/paz-y-salvo": "Paz y Salvo"
+};
+
+const rutasBreadcrumb = {
+  "/inicio": ["Inicio"],
+  "/matricula": ["Inicio", "Matrícula", "Requisitos de matrícula"],
+  "/reg-unidades-horario": ["Inicio", "Matrícula", "Registro de unidades y horario"],
+  "/plan": ["Inicio", "Plan de estudios"],
+  "/notas": ["Inicio", "Notas y boletín"],
+  "/cursos-grado": ["Inicio", "Cursos requisito para grado"],
+  "/bienestar": ["Inicio", "Actividades de Bienestar"],
+  "/propuesta-grado": ["Inicio", "Propuestas de grado"],
+  "/horas-sociales": ["Inicio", "Horas sociales"],
+  "/servicios/solicitudes": ["Inicio", "Servicios en Línea", "Solicitudes"],
+  "/servicios/paz-y-salvo": ["Inicio", "Servicios en Línea", "Paz y Salvo"]
 };
 
 export function rutaActual() {
@@ -44,19 +58,18 @@ export async function navegar() {
 
   const modulo = await cargarVista();
   await modulo.render(contenedor);
+  const migas = rutasBreadcrumb[ruta] || ["Inicio", titulosVista[ruta]];
+  contenedor.insertAdjacentHTML("afterbegin", `<nav class="breadcrumbs" aria-label="Migas de pan">${migas.map((miga, indice) =>
+    indice === migas.length - 1
+      ? `<span aria-current="page">${miga}</span>`
+      : `<span>${miga}</span><span class="breadcrumb-separator" aria-hidden="true">/</span>`
+  ).join("")}</nav>`);
   navegacion.innerHTML = (await import("./components/navigation.js")).renderNavigation(ruta);
   const titulo = titulosVista[ruta];
   const topbar = document.querySelector(".topbar");
   document.querySelector("#view-title").textContent = titulo;
+  document.title = `${titulo} | SIGEDIN Académico`;
   topbar.dataset.view = ruta.slice(1).replace(/\//g, "-");
   contenedor.dataset.view = ruta.slice(1).replace(/\//g, "-");
   contenedor.focus({ preventScroll: true });
-  document.querySelector("#sidebar").classList.remove("is-open");
-  document.querySelector("#sidebar-backdrop").classList.remove("is-visible");
-  document.querySelector("#menu-toggle").setAttribute("aria-expanded", "false");
-  document.querySelector("#menu-toggle").setAttribute("aria-label", "Abrir menú");
-  const botonColapsar = document.querySelector("#sidebar-collapse");
-  const colapsado = navegacion.classList.contains("is-collapsed");
-  botonColapsar.setAttribute("aria-label", colapsado ? "Expandir menú" : "Contraer menú");
-  botonColapsar.setAttribute("title", colapsado ? "Expandir menú" : "Contraer menú");
 }

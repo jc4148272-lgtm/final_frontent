@@ -1,10 +1,10 @@
 export const dias = [
   { codigo: "lunes", nombre: "Lunes", indice: 1 },
   { codigo: "martes", nombre: "Martes", indice: 2 },
-  { codigo: "miercoles", nombre: "Miercoles", indice: 3 },
+  { codigo: "miercoles", nombre: "Miércoles", indice: 3 },
   { codigo: "jueves", nombre: "Jueves", indice: 4 },
   { codigo: "viernes", nombre: "Viernes", indice: 5 },
-  { codigo: "sabado", nombre: "Sabado", indice: 6 },
+  { codigo: "sabado", nombre: "Sábado", indice: 6 },
   { codigo: "domingo", nombre: "Domingo", indice: 0 }
 ];
 
@@ -20,13 +20,13 @@ export const franjas = [
 ];
 
 export const bloquesHorario = [
-  { dia: "lunes", codigoCurso: "TD602", inicio: "18:30", fin: "20:30", aula: "SALON A…" },
-  { dia: "martes", codigoCurso: "TD603", inicio: "18:30", fin: "20:30", aula: "SAL…" },
-  { dia: "miercoles", codigoCurso: "TD603", inicio: "18:30", fin: "20:30", aula: "Aula…" },
-  { dia: "jueves", codigoCurso: "TD604", inicio: "18:30", fin: "20:30", aula: "SALON …" },
-  { dia: "viernes", codigoCurso: "TD601", inicio: "18:30", fin: "20:30", aula: "SALO…" },
-  { dia: "miercoles", codigoCurso: "EC01", inicio: "20:45", fin: "22:45", aula: "SAL…" },
-  { dia: "sabado", codigoCurso: "TD605", inicio: "08:00", fin: "12:00", aula: "" }
+  { dia: "lunes", codigoCurso: "TD602", inicio: "18:30", fin: "20:30", aula: "Salón A-01", aulaCorta: "A-01" },
+  { dia: "martes", codigoCurso: "TD603", inicio: "18:30", fin: "20:30", aula: "Salón A-02", aulaCorta: "A-02" },
+  { dia: "miercoles", codigoCurso: "TD603", inicio: "18:30", fin: "20:30", aula: "Salón A-02", aulaCorta: "A-02" },
+  { dia: "jueves", codigoCurso: "TD604", inicio: "18:30", fin: "20:30", aula: "Salón B-03", aulaCorta: "B-03" },
+  { dia: "viernes", codigoCurso: "TD601", inicio: "18:30", fin: "20:30", aula: "Laboratorio A-04", aulaCorta: "Lab. A-04" },
+  { dia: "miercoles", codigoCurso: "EC01", inicio: "20:45", fin: "22:45", aula: "Salón B-01", aulaCorta: "B-01" },
+  { dia: "sabado", codigoCurso: "TD605", inicio: "08:00", fin: "12:00", aula: "Salón C-02", aulaCorta: "C-02" }
 ];
 
 export function formatearRangoHorario(inicio, fin) {

@@ -1,4 +1,6 @@
 import { cursosRequisitoGrado } from "../../data/requisitos.js";
+import { store } from "../store.js";
+import { mostrarAviso } from "../components/ui.js";
 
 export function render(contenedor) {
   const sedes = [...new Set(cursosRequisitoGrado.map((curso) => curso.sede))];
@@ -25,15 +27,28 @@ export function render(contenedor) {
   const tipo = contenedor.querySelector("#course-type");
   const actualizar = () => {
     const cursos = cursosRequisitoGrado.filter((curso) => curso.sede === sede.value && (!tipo.value || curso.tipo === tipo.value));
+    const inscripciones = store.getEnrollments();
     lista.innerHTML = cursos.map((curso) => `
       <tr>
-        <td><strong>Deporte formativo</strong><small>${curso.tipo === "Nivelación Deporte Formativo - Mocoa" ? curso.tipo : curso.tipo.toLocaleUpperCase("es-CO")}<br>Grupo ${curso.grupo} · ${curso.periodo}</small></td>
+        <td><strong>${curso.tipo}</strong><small>Grupo ${curso.grupo} · ${curso.periodo}</small></td>
         <td><strong>${curso.docente.toLocaleUpperCase("es-CO")}</strong></td>
-        <td><strong>${curso.inscritos} de ${curso.cupos}</strong></td>
-        <td>${curso.inscripcion}<small class="muted-right">${curso.fechas}</small></td>
+        <td><strong>${curso.inscritos + (inscripciones.includes(curso.tipo) ? 1 : 0)} de ${curso.cupos}</strong></td>
+        <td><button class="btn ${inscripciones.includes(curso.tipo) ? "btn-outline" : "btn-primary"} btn-small" type="button" data-enrollment="${curso.tipo}" ${!inscripciones.includes(curso.tipo) && curso.inscritos >= curso.cupos ? "disabled title=\"No hay cupos disponibles\"" : ""}>${inscripciones.includes(curso.tipo) ? "Cancelar" : "Inscribirme"}</button><small class="muted-right">${curso.inscripcion}</small></td>
       </tr>`).join("");
     contenedor.querySelector("#no-offerings").hidden = cursos.length > 0;
   };
+  lista.addEventListener("click", (evento) => {
+    const boton = evento.target.closest("[data-enrollment]");
+    if (!boton) return;
+    const anteriores = store.getEnrollments();
+    const actualizadas = store.toggleEnrollment(boton.dataset.enrollment);
+    if (actualizadas.length === anteriores.length && actualizadas.every((codigo, indice) => codigo === anteriores[indice])) {
+      mostrarAviso("No fue posible guardar el cambio de inscripción en este navegador.");
+      return;
+    }
+    actualizar();
+    mostrarAviso(actualizadas.includes(boton.dataset.enrollment) ? "Inscripción registrada en la demostración." : "Inscripción cancelada.");
+  });
   sede.addEventListener("change", actualizar);
   tipo.addEventListener("change", actualizar);
   actualizar();
